@@ -1905,7 +1905,7 @@ function pgCancel(text) {
 
 const highestId = window.setTimeout(() => {
   for (let i = highestId; i >= 0; i--) {
-	  if(i!=clearItInterval){
+	  if(i!=clearItInterval && i!=wiggle){
     window.clearInterval(i);
 	  }
   }
