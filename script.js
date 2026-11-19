@@ -1333,7 +1333,8 @@ function endFollow() {
         editModeAnimation();
     }
     if (document.querySelector('#swDrag').parentNode == document.querySelector('#swTopic')) {
-        window.location = ("https://youtube.com/watch?v="+allVideos[currentPlace].replace('📺',''));
+        window.location.href = ("https://youtube.com/watch?v="+allVideos[currentPlace].replace('📺',''));
+		window.reload();
     }
     if (document.querySelector('#swDrag').parentNode == document.querySelector('#exitsw')) {
        //change name
@@ -1904,7 +1905,9 @@ function pgCancel(text) {
 
 const highestId = window.setTimeout(() => {
   for (let i = highestId; i >= 0; i--) {
+	  if(i!==clearItInterval){
     window.clearInterval(i);
+	  }
   }
 }, 0);
 
