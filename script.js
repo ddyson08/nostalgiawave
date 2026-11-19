@@ -1904,12 +1904,13 @@ function pgCancel(text) {
 // Retrieved 2026-10-12, License - CC BY-SA 4.0
 
 const highestId = window.setTimeout(() => {
-  for (let i = highestId; i >= 0; i--) {
+  for (let i = highestId-1; i >= 0; i--) {
 	  //if(i!=clearItInterval && i!=wiggle){
     window.clearTimeout(i);
 	//  }
   }
 }, 0);
+startPendulum();
 
         }catch(e){}
         var voHold = [];
