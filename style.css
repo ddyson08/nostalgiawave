@@ -161,7 +161,7 @@ html, body {
 
 #fullscreenButton {
     position: absolute;
-    top: calc(100% - 2em);
+    top: calc(100% - 3em);
     right: 0;
     width: max-content;
     height: 1em;
