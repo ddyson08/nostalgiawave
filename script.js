@@ -4021,7 +4021,7 @@ function requestTheFullscreen(a) {
     v2.style.zIndex = "152";
     document.querySelector('#titleBar').style.zIndex = "0";
     touchOverlay.style.zIndex = "155";
-		fullscreenButton.style.top = "calc(100% - 5em);
+		fullscreenButton.style.top = "calc(100% - 5em)";
         fullscreenButton.setAttribute('onclick', 'requestTheFullscreen(false)');
         fullscreenButton.innerText = ({'no': '↘','yes': '↖'})[fullsc];
         for (var yes of [...document.querySelectorAll('.yes')]) {
@@ -4050,7 +4050,7 @@ v2.style.width = "calc(calc(100dvh - 10em) * (9/16))";
         touchOverlay.style.marginTop = "calc(calc(100dvh - 10em) * 0.05)";
         //alert(touchOverlay.style.marginTop);
         touchOverlay.style.top = "4em";
-		fullscreenButton.style.top = "calc(100% - 3em);
+		fullscreenButton.style.top = "calc(100% - 3em)";
         fullscreenButton.setAttribute('onclick', 'requestTheFullscreen(true)')
         fullscreenButton.innerText = ({'no': '↘','yes': '↖'})[fullsc];
          Tee.style.zIndex = "";
