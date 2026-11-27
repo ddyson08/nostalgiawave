@@ -4043,7 +4043,7 @@ v2.style.width = "calc(calc(100dvh - 10em) * (9/16))";
         v2.style.top = "0em";
 
         touchOverlay.style.width = "calc(calc(100dvh - 10em) * (9/16))";
-        touchOverlay.style.height = "calc(calc(100dvh - 10em) * 0.75)";
+        touchOverlay.style.height = "calc(-10em + 100dvh)";
         touchOverlay.style.left = "calc((100dvw - ((100dvh - 10em) * (9/16)))/2)";
         //alert(touchOverlay.style.marginTop);
         touchOverlay.style.marginTop = "calc(calc(100dvh - 10em) * 0.05)";
