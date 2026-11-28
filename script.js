@@ -81,13 +81,13 @@ var clearItInterval = setInterval(function(){
     try{
       if(!document.querySelector('#touchOverlay').checkVisibility() || document.querySelector("#swipeScreen").style.opacity != 0 || parseInt(document.querySelector('#allHold').style.width)<90){
         player.pauseVideo();
-	}
+    }
     }catch(e){
         console.log(e);
     }
     try{
     if(true){
-		try{
+        try{
             var TE = document.querySelector('#textEnter');
             if(TE.innerHTML.includes("null")){
                 var TEQ = "";
@@ -110,8 +110,8 @@ var clearItInterval = setInterval(function(){
             }catch(e){
 
             }
-			for(var iIi of document.querySelector('#textEnter').children){if(iIi.innerText.includes('null')){iIi.remove()}}}
-		catch(e){}
+            for(var iIi of document.querySelector('#textEnter').children){if(iIi.innerText.includes('null')){iIi.remove()}}}
+        catch(e){}
         if((document.querySelector('.teFlexx').querySelector('input') && document.querySelector('.teFlexx').querySelector('input').checkVisibility()) && !document.querySelector('.teFlexx').querySelector('#teClear')){
             var teClear = document.createElement('div');
             teClear.setAttribute('id','teClear');
@@ -278,7 +278,7 @@ var words = {
 "creator:", //126
 "topic:", //127
 "swipe this box to cycle thru saves" //128
-	],
+    ],
   "ru": [
 "от", //0
 "nostalgiaWave", //1
@@ -1335,7 +1335,7 @@ function endFollow() {
     }
     if (document.querySelector('#swDrag').parentNode == document.querySelector('#swTopic')) {
         window.location.href = ("https://youtube.com/watch?v="+allVideos[currentPlace].replace('📺',''));
-		window.reload();
+        window.reload();
     }
     if (document.querySelector('#swDrag').parentNode == document.querySelector('#exitsw')) {
        //change name
@@ -1724,8 +1724,8 @@ function pgFormat(text) {
 }
 var oldUser = {};
 function eMA2(simmilar, pgGivenData, neww) {
-	startPendulum();
-	is1 = false;
+    startPendulum();
+    is1 = false;
     if(allVideos.length < 1){
         allVideos.push(tempURL);
         allVideos.push(tempURL);
@@ -1846,7 +1846,6 @@ function eMA2(simmilar, pgGivenData, neww) {
     }
 
 }
-var oldPlayer = false;
 function pgCancel(text) {
     
     try{
@@ -1859,7 +1858,7 @@ function pgCancel(text) {
     //var bB = [...document.querySelector('#playground').querySelectorAll('button')];
    // bB[bB.length - 1].setAttribute('class','primaryButton');
     
-    
+    var oldPlayer;
        for (var yes of [...document.querySelectorAll('.yes')]) {
             yes.style.opacity = 1;
         }
@@ -1873,39 +1872,7 @@ function pgCancel(text) {
     user.preferences = oldUser.preferences;
     user.topics = oldUser.topics;
     if (text == "X") {
-        if(oldPlayer){
-                document.querySelector('#textEnter').innerHTML += ` <div id="displayVideos">
-            <div id="buttonHolder">
-                <div id="leftButton" class="sideButton" words="25"></div>
-            </div>
-        </div>`;
-        document.querySelector('#displayVideos').append(oldPlayer);
-         var avcp = allVideos[currentPlace];
-                                            if(allVideos[currentPlace].startsWith('📺') || allVideos[currentPlace].includes("Error")){
-                                                
-                                                document.querySelector('#fullscreenButton').innerText = words[navLang][84]+({'no': '↘','yes': '↖'})[fullsc];
-                                                avcp = allVideos[currentPlace].replace('📺','');
-                                                if(allVideos[currentPlace].includes("Error")){
-                                                   // giveError();
-                                                    avcp = tempURL;
-                                                }
-                                          
-                                            }else{
-                                                 document.querySelector('#fullscreenButton').innerText = ({'no': '↘','yes': '↖'})[fullsc];
-                                            }
-                                  if(avcp.length < 7){
-avcp = tempURL;
-											}
-                                      // console     
-                                      //player.destroy();
-        if (typeof YT !== 'undefined' && YT.Player) {
-            createOrReloadYouTubePlayer(avcp);
-        } else {
-            onYouTubeIframeAPIReady();
-        }
-        //player.loadVideoById(allVideos[currentPlace]);
-        document.querySelector('#fullscreenButton').style.display = "block";
-        }
+        
         ah.style.transition = "0s";
         ah = document.querySelector('#allHold');
         var ahBcr = ah.getBoundingClientRect();
@@ -1928,7 +1895,7 @@ avcp = tempURL;
                 document.querySelector('#pgTitle').style.display = "none";
                 document.querySelector("#allHold").style.border = "";
                 requestTheFullscreen({'yes':true,'no':false}[fullsc]);
-				document.querySelector('#touchOverlay').style.display="block";
+                document.querySelector('#touchOverlay').style.display="block";
             }, 500);
         }, 100);
     } else {
@@ -1970,9 +1937,39 @@ startPendulum();
         document.querySelector('.uBall').innerHTML = `<div class='teShape'></div><div class='teShape'></div>`;
         
         swapTe(17, function () { }, 18, function () { }, true);
-
-        //runAnimation(true, true);
-        editModeAnimation();
+        document.querySelector('#textEnter').innerHTML += ` <div id="displayVideos">
+            <div id="buttonHolder">
+                <div id="leftButton" class="sideButton" words="25"></div>
+            </div>
+        </div>`;
+        document.querySelector('#displayVideos').append(oldPlayer);
+         var avcp = allVideos[currentPlace];
+                                            if(allVideos[currentPlace].startsWith('📺') || allVideos[currentPlace].includes("Error")){
+                                                
+                                                document.querySelector('#fullscreenButton').innerText = words[navLang][84]+({'no': '↘','yes': '↖'})[fullsc];
+                                                avcp = allVideos[currentPlace].replace('📺','');
+                                                if(allVideos[currentPlace].includes("Error")){
+                                                   // giveError();
+                                                    avcp = tempURL;
+                                                }
+                                          
+                                            }else{
+                                                 document.querySelector('#fullscreenButton').innerText = ({'no': '↘','yes': '↖'})[fullsc];
+                                            }
+                                  if(avcp.length < 7){
+avcp = tempURL;
+                                            }
+                                      // console     
+                                      //player.destroy();
+        if (typeof YT !== 'undefined' && YT.Player) {
+            createOrReloadYouTubePlayer(avcp);
+        } else {
+            onYouTubeIframeAPIReady();
+        }
+        //player.loadVideoById(allVideos[currentPlace]);
+        document.querySelector('#fullscreenButton').style.display = "block";
+        
+        runAnimation(true, true);
         var pgt = document.querySelector('#pgTitle');
         pgt.querySelector('button').innerText = "X";
         
@@ -1980,6 +1977,9 @@ startPendulum();
          if ([...document.querySelectorAll('.pgButtonHold')].length <= 1) {
             document.querySelector('.pgButtonHold').innerHTML = `<button  class="notspecial primaryButton" onclick="eMA2(true, this)">`+words[navLang][110]+`</button><button id="pgSN" class="notspecial pgButton" onclick="eMA2(true, this, true)">`+words[navLang][110]+`</button>`
                 }
+                setTimeout(function(){
+                 pgt.querySelector('button').click()
+             },1000);
     }
   setTimeout(function(){  if (allVideos[currentPlace].includes("Error")) {
                                          //   giveError();
@@ -2017,7 +2017,7 @@ startPendulum();
                                             var TOOO = document.querySelector('#touchOverlay');
                                             TOOO.style.transition ="0";
                                             TOOO.style.marginLeft = "-1000vw";
-												if(avcp.length < 7){
+                                                if(avcp.length < 7){
             avcp = tempURL;
         }
                                             try{
@@ -2262,9 +2262,9 @@ document.querySelector('#playground').style.opacity = 0;
                 }
                 try {
                     i.innerHTML = ah[0] + words[this.navLang][i.getAttribute('words')] + ah[1];
-					if(i.getAttribute('words') == "25" || parseInt(i.getAttribute('words')) == 25){
+                    if(i.getAttribute('words') == "25" || parseInt(i.getAttribute('words')) == 25){
 i.innerHTML = words[navLang][i.getAttribute('words')]+ "";
-					}
+                    }
                 }
                 catch (e) {
                     newConsoleLog(e);
@@ -2315,11 +2315,11 @@ function startPendulum() {
         wiggle = setInterval(function () {
             if (funnyC !== 0) {
                 pendulum.style.transform = "rotateZ(" + (15 * (Math.cos(0.005 * ((funnyN*30) * 0.5)))) + "deg)";
-				if(doNow){
-					newConsoleLog(pendulum.style.transform);
-					doNow = false;
-				}
-				funnyN +=1;
+                if(doNow){
+                    newConsoleLog(pendulum.style.transform);
+                    doNow = false;
+                }
+                funnyN +=1;
             }
         }, 18); // ~60fps
         isStarted = true;
@@ -2352,11 +2352,11 @@ window.onload = function () {
     document.body.addEventListener('keypress',function(event){
         if(event.keyCode == "32"){
              if(player.getPlayerState() === 1){
-				 firstTime=true;
+                 firstTime=true;
                                                                          player.pauseVideo();
                                                                         document.querySelector("#touchOverlay").style.marginLeft="100vw";
-				 createOrReloadYouTubePlayer(allVideos[currentPlace],1);
-				  player.pauseVideo();
+                 createOrReloadYouTubePlayer(allVideos[currentPlace],1);
+                  player.pauseVideo();
                                                                           try{
                                                                         if(fullsc == 'yes'){
                                                                         document.querySelector('#titleBar').style.zIndex = "0";
@@ -2365,11 +2365,11 @@ window.onload = function () {
                                                                     catch(e){
                                                                     }
                                                                      }else{
-				  firstTime=true;
+                  firstTime=true;
                 document.querySelector("#touchOverlay").style.marginLeft="0vw";
                                                                          player.playVideo();
-				 createOrReloadYouTubePlayer(allVideos[currentPlace],0);
-				 player.playVideo();
+                 createOrReloadYouTubePlayer(allVideos[currentPlace],0);
+                 player.playVideo();
                                                                           try{
                                                                        
                                                                          document.querySelector('#titleBar').style.zIndex = "2000";
@@ -2425,7 +2425,7 @@ setTimeout(function(){
         
        } }catch(e){alert(e);}
         },20000);
-	
+    
     try{
 setTimeout(
     function(){
@@ -2495,17 +2495,17 @@ if(shareUrl!=="null"){
      words[navLang][32] = " "+words[navLang][103]+ " ";;
      words[navLang][3] = " "+words[navLang][103]+" ";
      isSharing = true;
-	is1 = true;
-	if(localStorage.getItem('nostalgiaTokName') == null||!localStorage.getItem('nostalgiaTokName')){
-	localStorage.setItem('nostalgiaTokName','👤');
-		userName = '👤'
-	}
+    is1 = true;
+    if(localStorage.getItem('nostalgiaTokName') == null||!localStorage.getItem('nostalgiaTokName')){
+    localStorage.setItem('nostalgiaTokName','👤');
+        userName = '👤'
+    }
      console.log(window.isSharing);
 setTimeout(function(){
     happeningNow = false;
     document.querySelector('#uvula').style.display = "block";
     document.querySelector('#uvula').style.opacity = "1";
-	
+    
     user = JSON.parse(decodeURIComponent(urlParams.get('user')));
     makeShapes(user.year,'   ','y',true);
     makeShapes(user.topics,'   ','p',true);
@@ -2707,9 +2707,9 @@ setTimeout(function(){
                 fkAround();
             }, 500);
             document.querySelector("#uvula").style.opacity = "1";
-			if(!is1){
+            if(!is1){
             startPendulum();
-			}
+            }
             document.documentElement.scrollTop = 0;
             document.documentElement.scrollLeft = 0;
             document.querySelector("#allHold").style.overflow = "hidden";
@@ -2989,7 +2989,7 @@ try{
             nee.style.bottom = "0"
             nee.style.height = "calc(var(--ballSize) + 1em)  "
             nee.setAttribute('class', 'te2');
-			
+            
         }
         try {
             document.querySelector('#teInput').setAttribute('class', 'hasBorder');
@@ -3668,7 +3668,7 @@ try{
                                             mem.style.top = "calc(50% - 0.5em + 0em)";
                                             if (!bypass) {
                                                 swapTe(17, function () { }, 18, function () { }, true);
-												
+                                                
                                             }
 
                                             setTimeout(function () {
@@ -3861,7 +3861,7 @@ document.body.addEventListener("wheel", event => {
 });
                                                                     // TOUCH END
                                                                     TOOO.addEventListener('mouseup', function (event) {
-																		const element = document.elementFromPoint(event.clientX, event.clientY);
+                                                                        const element = document.elementFromPoint(event.clientX, event.clientY);
                                                                           console.log([!(element && element.getAttribute('id') == 'fullscreenButton'), element.getAttribute('id')])
                                                                      if (!(element && element.getAttribute('id') == 'fullscreenButton')) {
                                                                       //playPause +=1; 
@@ -3877,13 +3877,13 @@ document.body.addEventListener("wheel", event => {
                                                                 if (!(element && element.getAttribute('id') == 'fullscreenButton')) {
                                                                      playPause +=1; 
                                                                      if(!withinSpeedUp){
-																		 try{
+                                                                         try{
                                                                     if(player.getPlayerState() === 1){
-																		firstTime=true;
+                                                                        firstTime=true;
                                                                          player.pauseVideo();
                                                                         document.querySelector("#touchOverlay").style.marginLeft="100vw";
-																		createOrReloadYouTubePlayer(allVideos[currentPlace],1);
-																		player.pauseVideo();
+                                                                        createOrReloadYouTubePlayer(allVideos[currentPlace],1);
+                                                                        player.pauseVideo();
                                                                           try{
                                                                         if(fullsc == 'yes'){
                                                                         document.querySelector('#titleBar').style.zIndex = "0";
@@ -3892,11 +3892,11 @@ document.body.addEventListener("wheel", event => {
                                                                     catch(e){
                                                                     }
                                                                      }else{
-																		firstTime=true;
+                                                                        firstTime=true;
                                                                          player.playVideo();
                                                                         document.querySelector("#touchOverlay").style.marginLeft="0vw";
-																		createOrReloadYouTubePlayer(allVideos[currentPlace],0);
-																		player.playVideo();
+                                                                        createOrReloadYouTubePlayer(allVideos[currentPlace],0);
+                                                                        player.playVideo();
                                                                           try{
                                                                        
                                                                         document.querySelector('#titleBar').style.zIndex = "2000";
@@ -3906,10 +3906,10 @@ document.body.addEventListener("wheel", event => {
 
                                                                     }
                                                                     }
-																		 }
-																		 catch(e){
-																				console.log(e);
-																			 if(playPause % 2 == 1){
+                                                                         }
+                                                                         catch(e){
+                                                                                console.log(e);
+                                                                             if(playPause % 2 == 1){
                                                                          player.pauseVideo();
                                                                           try{
                                                                         if(fullsc == 'yes'){
@@ -3929,7 +3929,7 @@ document.body.addEventListener("wheel", event => {
 
                                                                     }
                                                                     }
-																		 }
+                                                                         }
                                                                 }
                                                                 }else{
                                                                     console.log('yes');
@@ -3953,7 +3953,7 @@ document.body.addEventListener("wheel", event => {
                                                                     });
 
  isSharing = false;
-																	is1=false;
+                                                                    is1=false;
                                                                   
                                                                     try{
                                                                     player.loadVideoById(allVideos[currentPlace].replace('📺',''))
@@ -3992,18 +3992,18 @@ document.body.addEventListener("wheel", event => {
     }, 500);
 }
 function requestTheFullscreen(a) {
-	try{
-	if(player.getPlayerState() == 1){
+    try{
+    if(player.getPlayerState() == 1){
                                                                         
                                                                           
                                                                         if(fullsc == 'yes'){
                                                                         document.querySelector('#titleBar').style.zIndex = "2000";
                                                                         }
                                                                     }
-	}
-	catch(e){
-		console.log(e)
-	}
+    }
+    catch(e){
+        console.log(e)
+    }
     var video = document.querySelector('#videoFrame');
     var v2 = document.querySelector('#vfCrop');
     var touchOverlay = document.querySelector('#touchOverlay');
@@ -4014,7 +4014,7 @@ function requestTheFullscreen(a) {
         fullsc = 'yes';
         player.playVideo();
         document.querySelector('#titleBar').style.zIndex = "2000";
-		document.querySelector('#uvula').style.display = "none";
+        document.querySelector('#uvula').style.display = "none";
     video.style.width = "100dvw";
     v2.style.width = "100dvw";
     video.style.height = "100dvh";
@@ -4033,7 +4033,7 @@ function requestTheFullscreen(a) {
     v2.style.zIndex = "152";
     document.querySelector('#titleBar').style.zIndex = "0";
     touchOverlay.style.zIndex = "155";
-		fullscreenButton.style.top = "calc(100% - 10em)";
+        fullscreenButton.style.top = "calc(100% - 10em)";
         fullscreenButton.setAttribute('onclick', 'requestTheFullscreen(false)');
         fullscreenButton.innerText = ({'no': '↘','yes': '↖'})[fullsc];
         for (var yes of [...document.querySelectorAll('.yes')]) {
@@ -4062,7 +4062,7 @@ v2.style.width = "calc(calc(100dvh - 10em) * (9/16))";
         touchOverlay.style.marginTop = "calc(calc(100dvh - 10em) * 0.05)";
         //alert(touchOverlay.style.marginTop);
         touchOverlay.style.top = "4em";
-		fullscreenButton.style.top = "calc(100% - 3em)";
+        fullscreenButton.style.top = "calc(100% - 3em)";
         fullscreenButton.setAttribute('onclick', 'requestTheFullscreen(true)')
         fullscreenButton.innerText = ({'no': '↘','yes': '↖'})[fullsc];
          Tee.style.zIndex = "";
@@ -4136,19 +4136,19 @@ function backSaved(){
         var pal = plList[0];
         var ubb = document.querySelector('.uBall').getBoundingClientRect();
         pal.style.transition = "0.5s";
-		pal.zIndex="99";
+        pal.zIndex="99";
         pal.style.position = "absolute";
         pal.style.top = "-2em";
         pal.style.left = "-2em";
         pal.style.width ="calc(4em+100vw)";
         pal.style.height = "calc(4em+100vh)";
         pal.style.opacity = 0;
-		  pal.style.filter = "blur(0.25em)";
+          pal.style.filter = "blur(0.25em)";
         setTimeout(function(){
-			pal.zIndex="99";
+            pal.zIndex="99";
             pal.style.opacity = 1;
             pal.style.filter = "blur(0px)";
-			pal.style.transition = "0.5s";
+            pal.style.transition = "0.5s";
         pal.style.position = "absolute";
         pal.style.top = ubb.top + "px";
         pal.style.left = ubb.left + "px";
@@ -4177,7 +4177,7 @@ function backSaved(){
     pal.remove();
      happeningNow = false;
       
-		document.querySelector('#background').style.top = "calc(-50dvh + 0em)";
+        document.querySelector('#background').style.top = "calc(-50dvh + 0em)";
    },500);
                      
         
@@ -4520,11 +4520,11 @@ function enterName() {
     var i = document.querySelector("#teInput");
     if(i.value.startsWith('NOSTALGIAWAVE')){var localStoragei =JSON.parse(i.value.split('NOSTALGIAWAVE')[1]); Object.entries(localStoragei).forEach(([key, value]) => {localStorage.setItem(key, value);});userName=localStorage.getItem('nostalgiaTokName');window.location.reload();}else{
     userName = i.value;
-	try{
-		userName = i.value.trim();
-	}catch(e){
-		console.log(e);
-	}
+    try{
+        userName = i.value.trim();
+    }catch(e){
+        console.log(e);
+    }
 }
     if (userName == "") {
         userName = words[navLang][5]
@@ -5229,7 +5229,7 @@ if (currentPlace < allVideos.length-3) {
                                             var TOOO = document.querySelector('#touchOverlay');
                                             TOOO.style.transition ="0";
                                             TOOO.style.marginLeft = "-1000vw";
-												 if(avcp.length < 7){
+                                                 if(avcp.length < 7){
             avcp = tempURL;
         }
                                             try{
@@ -5276,7 +5276,7 @@ if (currentPlace < allVideos.length-3) {
                                             var TOOO = document.querySelector('#touchOverlay');
                                             TOOO.style.transition ="0";
                                             TOOO.style.marginLeft = "-1000vw";
-												 if(avcp.length < 7){
+                                                 if(avcp.length < 7){
             avcp = tempURL;
         }
                                             try{
@@ -5364,7 +5364,7 @@ if (currentPlace < allVideos.length-3) {
                                             var TOOO = document.querySelector('#touchOverlay');
                                             TOOO.style.transition ="0";
                                             TOOO.style.marginLeft = "-1000vw";
-												 if(avcp.length < 7){
+                                                 if(avcp.length < 7){
             avcp = tempURL;
         }
                                             try{
@@ -5488,12 +5488,12 @@ function swipeDown() {
                     if (allVideos[currentPlace].includes("Error")) {
                      //   giveError();
                     } else {
-						var avcp = allVideos[currentPlace].replace('📺','');
+                        var avcp = allVideos[currentPlace].replace('📺','');
                                                 if(allVideos[currentPlace].includes("Error")){
                                                   //  giveError();
                                                     avcp = tempURL;
                                                 }
-						if(avcp.length < 7){
+                        if(avcp.length < 7){
             avcp = tempURL;
         }
                         //document.querySelector('#videoFrame').setAttribute('src', "https://youtube.com/embed/" + allVideos[currentPlace] + `?autoplay=`+autoplay);
@@ -5665,9 +5665,9 @@ function swipeDown() {
 };
 
 function validateDate(tex) {
-	if(tex.includes("~")){
-		return tex;
-	}else{
+    if(tex.includes("~")){
+        return tex;
+    }else{
     var text = tex.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     if (text.includes("-")) {
         var retText = text.split('-');
@@ -5795,13 +5795,13 @@ function validateDate(tex) {
         if(text.trim() == d.getFullYear() || text.trim() == d.getFullYear().toString().substr(-2)){
             return ("Year Error: Too high~Year Error: Too high")
             }
-		
+        
         tbr = tbr.replace(/XXXX/g, theYear).replace(/XXXY/g, theYear + 1);
-		for(var XXY of tbr.split('~')){
-		if(((XXY.replace(/0/g,'').split('/')[0] >= (d.getMonth()+1)) && !userName.includes("9908") && (d.getFullYear() == XXY.split('/')[2]))){
-			return ("Year Error: Too high~Year Error: Too high")
-		}
-		}
+        for(var XXY of tbr.split('~')){
+        if(((XXY.replace(/0/g,'').split('/')[0] >= (d.getMonth()+1)) && !userName.includes("9908") && (d.getFullYear() == XXY.split('/')[2]))){
+            return ("Year Error: Too high~Year Error: Too high")
+        }
+        }
         return tbr;
     }
     return tbr;
@@ -6165,7 +6165,7 @@ var gotNew = false;
 var rateLimit = {};
 //text = text.toLowerCase();
 async function requestVideos(value) {
-	autoplay = 1;
+    autoplay = 1;
     //alert('twinnn'+value);
     var getFromNet = true;
     var userEnc = encodeURIComponent(user.year)+encodeURIComponent(user.preferences)+encodeURIComponent(user.topics);
@@ -6242,15 +6242,15 @@ async function requestVideos(value) {
             sanitized = sanitized.replace(/\n/g,'');
             nextToken = result.split('NEXT_TOKEN:')[1];
             try{
-				if(!allVideos[0].includes("Error")&&allVideos[0].length>4&&!allVideos[0].includes("undefined")){
+                if(!allVideos[0].includes("Error")&&allVideos[0].length>4&&!allVideos[0].includes("undefined")){
             localStorage.setItem('next_'+userEnc,nextToken);
-				}else{
+                }else{
                     try{
 localStorage.removeItem('next_'+userEnc);
 localStorage.removeItem('pag_'+userEnc);
 localStorage.removeItem('nst_'+userEnc);
 }catch(e){}
-				}
+                }
             }
             catch(e){}
             var tbaa = [];
@@ -6262,12 +6262,12 @@ localStorage.removeItem('nst_'+userEnc);
             allVideos = [...allVideos, ...tbaa];
 
 try{
-	if(!allVideos[0].includes("Error")&&allVideos[0].length>4&&!allVideos[0].includes("undefined")){
+    if(!allVideos[0].includes("Error")&&allVideos[0].length>4&&!allVideos[0].includes("undefined")){
             localStorage.setItem('nst_'+userEnc,localStorage.getItem('nst_'+userEnc,'')+'[NSTSPLIT]'+allVideos.join('[NSTSPLIT]'));
             localStorage.setItem('pag_'+userEnc,localStorage.getItem('pag_'+userEnc,'')+'[PAGSPLIT]'+value);
-	}else{
-				//	giveError();
-				}
+    }else{
+                //  giveError();
+                }
 }catch(e){}
             gotNew = true;
         } catch (err) {
@@ -6296,19 +6296,19 @@ try{
             if(innerBool){
                 var innerValls = localStorage.getItem('nostalgiaTokOldVideos').split("|SPLIT|");
                 var offset = 0;
-				if(!is1){
+                if(!is1){
             allVideos = [...allVideos.filter(n => !innerValls.includes(n))]
-				}
+                }
             }
             console.log(allVideos);
             ogArr2 = [...allVideos];
-			var tag = document.createElement('script');
+            var tag = document.createElement('script');
 
       tag.src = "https://www.youtube.com/iframe_api";
       var firstScriptTag = document.getElementsByTagName('script')[0];
       firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
 
-			allVideos = [...new Set(allVideos)]
+            allVideos = [...new Set(allVideos)]
             console.log(result);
             if(isSharing){
                 console.log(allVideos);
@@ -6357,7 +6357,7 @@ if(!isSharing){
             }
             }
 allVideos = [...result];
-			 allVideos=[...allVideos.filter(n => n.length>4)];
+             allVideos=[...allVideos.filter(n => n.length>4)];
 
 }
 catch(e){
@@ -6368,7 +6368,7 @@ catch(e){
 }
 var response = "";
 async function requestVideosInner(value) {
-	response = "";
+    response = "";
     var url =
         "https://script.google.com/macros/s/AKfycbyRGI3dRtizuTd9bAfHw6xu7VzwpBQobP9o6ULFSMht5laEduw5QtoHHRVoC_qAJHo/exec"
         + "?year=" + encodeURIComponent(user.year)
@@ -6379,18 +6379,18 @@ async function requestVideosInner(value) {
     }
 
     try {
-		setTimeout(function(){
+        setTimeout(function(){
             try{
-			if(!response.ok){
-				try{
-				howToFullscreen(true,[129,130]);
-				}
-				catch(e){
-					console.log(e);
-				}
-			}
+            if(!response.ok){
+                try{
+                howToFullscreen(true,[129,130]);
+                }
+                catch(e){
+                    console.log(e);
+                }
+            }
             }catch(e){}
-		},15000);
+        },15000);
         response = await fetch(url);
 
         if (!response.ok) {
@@ -6401,16 +6401,16 @@ async function requestVideosInner(value) {
 } else {
  
 }
-		try{
-		document.querySelector('.Bbbutt').click();
-		}catch(e){}
+        try{
+        document.querySelector('.Bbbutt').click();
+        }catch(e){}
         console.log(response);
 
         var result = await response.text();
         return result;   
     } catch (error) {
         console.error(error.message);
-		if (!navigator.onLine) {
+        if (!navigator.onLine) {
             howToFullscreen(true,[129,130]);
 } else {
  
@@ -6505,15 +6505,15 @@ function giveError3() {
                                             }else{
                                                  document.querySelector('#fullscreenButton').innerText = ({'no': '↘','yes': '↖'})[fullsc];
                                             }
-		    if(avcp.length < 7){
+            if(avcp.length < 7){
 avcp = tempURL;
-											}
+                                            }
                                           
         try{
           createOrReloadYouTubePlayer(avcp);
-			if(avcp == tempURL){
-				giveError();
-			}
+            if(avcp == tempURL){
+                giveError();
+            }
         }
         catch(e){
             console.log(e);
@@ -6523,8 +6523,8 @@ avcp = tempURL;
 
       // 4. The API will call this function when the video player is ready.
       function onPlayerReady(event) {
-		  if(!firstTime){
-		  
+          if(!firstTime){
+          
        // alert(5);
         if(allVideos.length == 0){
             allVideos[0] = tempURL;
@@ -6545,16 +6545,16 @@ avcp = tempURL;
                                             var TOOO = document.querySelector('#touchOverlay');
                                             TOOO.style.transition ="0";
                                             TOOO.style.marginLeft = "-1000vw";
-		  
+          
                                             try{
                                             player.loadVideoById(avcp)
                                             }catch(e){}
                                             setTimeout(function(){ TOOO.style.marginLeft = "";},600)
         readyy = true;
-		  
+          
         player.playVideo();
-		  }
-		  firstTime=false;
+          }
+          firstTime=false;
                                         
       }
 
