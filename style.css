@@ -16,7 +16,7 @@
   display: none;
   }
 *{
-  touch-action: manipulation;
+  touch-action: none;
 }
 #vfCrop{
     overflow: hidden;
