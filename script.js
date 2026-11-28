@@ -71,7 +71,7 @@ if(isPWA()){
 
 
 
-
+var DNR = [];
 var clearItInterval = setInterval(function(){
     try{
         if(!navigator.onLine){
@@ -140,6 +140,7 @@ catch(e){
     }
 
 },500)
+DNR.push(clearItInterval);
 function newConsoleLog(message) {
 console.log('old'+message)
 }
@@ -1899,17 +1900,19 @@ function pgCancel(text) {
         }, 100);
     } else {
         try{
-        // Source - https://stackoverflow.com/a/63491194
-// Posted by charri
-// Retrieved 2026-10-12, License - CC BY-SA 4.0
+        
 
-const highestId = window.setTimeout(() => {
-  for (let i = highestId-1; i >= 0; i--) {
-	  //if(i!=clearItInterval && i!=wiggle){
-    window.clearTimeout(i);
-	//  }
-  }
-}, 0);
+// Source - https://stackoverflow.com/a/8860203
+// Posted by user123444555621
+// Retrieved 2026-11-27, License - CC BY-SA 3.0
+
+var id = window.setTimeout(function() {}, 0);
+
+while (id--) {
+    if(DNR.indexOf(id)==-1){
+    window.clearTimeout(id); // will do nothing if no timeout with id is present
+}}
+
 startPendulum();
 
         }catch(e){}
@@ -2314,7 +2317,9 @@ function startPendulum() {
             }
         }, 18); // ~60fps
         isStarted = true;
+        DNR.push(wiggle);
     }
+    
     }
 window.onload = function () {
     try{
@@ -2424,7 +2429,7 @@ setTimeout(
 console.log(e);
     }
     try{
-        setInterval(function(){
+        var TSI = setInterval(function(){
              if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
         // User prefers dark mode
         newConsoleLog('Dark mode is preferred');
@@ -2470,6 +2475,7 @@ console.log(e);
      root.style.setProperty('--uvulaColor', 'hsl(122, 18.29%, 87.84%)')
     }
         }, 1000)
+        DNR.push(TSI);
     }catch(e){
 
     }
@@ -2789,6 +2795,7 @@ slow = setInterval(function () {
         canCount = false;
     }
 }, 10);
+DNR.push(slow);
 var tmo = [];
 function swapTe(n, f, m, g, t) {
     //  if (!stopdouble || n >= 19) {
@@ -3182,6 +3189,7 @@ function nextSaved() {
         //document.getElementById('uvula').style.transition = "opacity 0s, top 0s, z-index 0s, background-color 0s, margin-top 0s, width 0s, height 0s, position 0s, left 0s, margin-left 0s, filter 0s";
     }, tempvar)
 }
+
 function genNext(t, two, x,y) {
     if(y){
         for(var Ioiu of document.querySelectorAll('.teShape')){
@@ -3372,6 +3380,7 @@ user = {
 
 }
 var ra = false;
+var multiplier = 1;
 function runAnimation(bypass, bypass2) {
     tetVar = false;
     teby = document.querySelector('#textEnter').getBoundingClientRect().y;
@@ -3393,7 +3402,7 @@ function runAnimation(bypass, bypass2) {
         document.querySelector('#pgTitle').style.display = "none";
         document.querySelector("#allHold").style.border = ""
     }, 500);
-    var multiplier = 1;
+    
     if (bypass) {
         multiplier = 0.1
     }
@@ -3467,7 +3476,7 @@ try{
 
             }, 18);
         
-            
+            DNR.push(msi);
         } else {
             var tempvar = 0;
         }
@@ -4108,6 +4117,7 @@ function backSaved(){
             }
 
         }, 18);
+        DNR.push(msi);
     } else {
         var tempvar = 0;
     }
@@ -4194,6 +4204,7 @@ function reverseUball() {
             }
 
         }, 18);
+        DNR.push(msi);
     } else {
         var tempvar = 0;
     }
@@ -4645,6 +4656,7 @@ setTimeout(function(){document.querySelector("input").focus()},1000);
                     }
 
                 }, 18);
+                DNR.push(msi);
             } else {
                 tempvar = 5
             }
