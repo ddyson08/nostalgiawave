@@ -1935,6 +1935,7 @@ startPendulum();
         }
        oldPlayer = document.querySelector('#vfCrop');
         document.querySelector('.uBall').innerHTML = `<div class='teShape'></div><div class='teShape'></div>`;
+        /*
         swapTe(17, function () { }, 18, function () { }, true);
         document.querySelector('#textEnter').innerHTML += ` <div id="displayVideos">
             <div id="buttonHolder">
@@ -2035,6 +2036,7 @@ avcp = tempURL;
                                          console.error(allVideos);
                                         }},600)
                                        // document.querySelector('#videoOverlay').style.marginLeft="0"
+*/
 }
 
 function editModeFunction(simmilar, pgGivenData, neww) {
