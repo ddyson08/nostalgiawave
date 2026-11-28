@@ -1968,7 +1968,8 @@ avcp = tempURL;
         }
         //player.loadVideoById(allVideos[currentPlace]);
         document.querySelector('#fullscreenButton').style.display = "block";
-        runAnimation(true, true);
+        */
+        //runAnimation(true, true);
         editModeAnimation();
         var pgt = document.querySelector('#pgTitle');
         pgt.querySelector('button').innerText = "X";
@@ -2036,9 +2037,9 @@ avcp = tempURL;
                                          console.error(allVideos);
                                         }},600)
                                        // document.querySelector('#videoOverlay').style.marginLeft="0"
-*/
+
     }
-}
+
 
 function editModeFunction(simmilar, pgGivenData, neww) {
     try{
