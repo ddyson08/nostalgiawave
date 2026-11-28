@@ -2037,6 +2037,7 @@ avcp = tempURL;
                                         }},600)
                                        // document.querySelector('#videoOverlay').style.marginLeft="0"
 */
+    }
 }
 
 function editModeFunction(simmilar, pgGivenData, neww) {
