@@ -3410,10 +3410,10 @@ function runAnimation(bypass, bypass2) {
     }, 500);
     
     if (bypass) {
-        multiplier = 0.1
+        multiplier = 0.75;
     }
     if(bypass || bypass2){
-     multiplier = 0.5;
+     multiplier = 0.75;
     } 
  if (false) {
       //  await appendToStringStore('[nostalgiaTokSPLIT][NOSTALGIATOK973LASTTIMEINUSERLANGUAGE][NTS2]' + JSON.stringify(user))
