@@ -1846,6 +1846,7 @@ function eMA2(simmilar, pgGivenData, neww) {
     }
 
 }
+var oldPlayer = false;
 function pgCancel(text) {
     
     try{
@@ -1858,7 +1859,7 @@ function pgCancel(text) {
     //var bB = [...document.querySelector('#playground').querySelectorAll('button')];
    // bB[bB.length - 1].setAttribute('class','primaryButton');
     
-    var oldPlayer;
+    
        for (var yes of [...document.querySelectorAll('.yes')]) {
             yes.style.opacity = 1;
         }
@@ -1872,7 +1873,39 @@ function pgCancel(text) {
     user.preferences = oldUser.preferences;
     user.topics = oldUser.topics;
     if (text == "X") {
-        
+        if(oldPlayer){
+                document.querySelector('#textEnter').innerHTML += ` <div id="displayVideos">
+            <div id="buttonHolder">
+                <div id="leftButton" class="sideButton" words="25"></div>
+            </div>
+        </div>`;
+        document.querySelector('#displayVideos').append(oldPlayer);
+         var avcp = allVideos[currentPlace];
+                                            if(allVideos[currentPlace].startsWith('📺') || allVideos[currentPlace].includes("Error")){
+                                                
+                                                document.querySelector('#fullscreenButton').innerText = words[navLang][84]+({'no': '↘','yes': '↖'})[fullsc];
+                                                avcp = allVideos[currentPlace].replace('📺','');
+                                                if(allVideos[currentPlace].includes("Error")){
+                                                   // giveError();
+                                                    avcp = tempURL;
+                                                }
+                                          
+                                            }else{
+                                                 document.querySelector('#fullscreenButton').innerText = ({'no': '↘','yes': '↖'})[fullsc];
+                                            }
+                                  if(avcp.length < 7){
+avcp = tempURL;
+											}
+                                      // console     
+                                      //player.destroy();
+        if (typeof YT !== 'undefined' && YT.Player) {
+            createOrReloadYouTubePlayer(avcp);
+        } else {
+            onYouTubeIframeAPIReady();
+        }
+        //player.loadVideoById(allVideos[currentPlace]);
+        document.querySelector('#fullscreenButton').style.display = "block";
+        }
         ah.style.transition = "0s";
         ah = document.querySelector('#allHold');
         var ahBcr = ah.getBoundingClientRect();
@@ -1935,40 +1968,9 @@ startPendulum();
         }
        oldPlayer = document.querySelector('#vfCrop');
         document.querySelector('.uBall').innerHTML = `<div class='teShape'></div><div class='teShape'></div>`;
-        /*
+        
         swapTe(17, function () { }, 18, function () { }, true);
-        document.querySelector('#textEnter').innerHTML += ` <div id="displayVideos">
-            <div id="buttonHolder">
-                <div id="leftButton" class="sideButton" words="25"></div>
-            </div>
-        </div>`;
-        document.querySelector('#displayVideos').append(oldPlayer);
-         var avcp = allVideos[currentPlace];
-                                            if(allVideos[currentPlace].startsWith('📺') || allVideos[currentPlace].includes("Error")){
-                                                
-                                                document.querySelector('#fullscreenButton').innerText = words[navLang][84]+({'no': '↘','yes': '↖'})[fullsc];
-                                                avcp = allVideos[currentPlace].replace('📺','');
-                                                if(allVideos[currentPlace].includes("Error")){
-                                                   // giveError();
-                                                    avcp = tempURL;
-                                                }
-                                          
-                                            }else{
-                                                 document.querySelector('#fullscreenButton').innerText = ({'no': '↘','yes': '↖'})[fullsc];
-                                            }
-                                  if(avcp.length < 7){
-avcp = tempURL;
-											}
-                                      // console     
-                                      //player.destroy();
-        if (typeof YT !== 'undefined' && YT.Player) {
-            createOrReloadYouTubePlayer(avcp);
-        } else {
-            onYouTubeIframeAPIReady();
-        }
-        //player.loadVideoById(allVideos[currentPlace]);
-        document.querySelector('#fullscreenButton').style.display = "block";
-        */
+
         //runAnimation(true, true);
         editModeAnimation();
         var pgt = document.querySelector('#pgTitle');
