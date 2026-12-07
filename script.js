@@ -4033,7 +4033,7 @@ function requestTheFullscreen(a) {
     v2.style.zIndex = "152";
     document.querySelector('#titleBar').style.zIndex = "0";
     touchOverlay.style.zIndex = "155";
-        fullscreenButton.style.top = "calc(100% - 10em)";
+        fullscreenButton.style.top = "80%";
         fullscreenButton.setAttribute('onclick', 'requestTheFullscreen(false)');
         fullscreenButton.innerText = ({'no': '↘','yes': '↖'})[fullsc];
         for (var yes of [...document.querySelectorAll('.yes')]) {
