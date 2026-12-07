@@ -4035,7 +4035,7 @@ function requestTheFullscreen(a) {
     touchOverlay.style.zIndex = "155";
     fullscreenButton.style.zIndex = 166;
     fullscreenButton.style.display = "block";
-        fullscreenButton.style.top = "80%";
+        fullscreenButton.style.top = "70%";
         fullscreenButton.setAttribute('onclick', 'requestTheFullscreen(false)');
         fullscreenButton.innerText = ({'no': '↘','yes': '↖'})[fullsc];
         for (var yes of [...document.querySelectorAll('.yes')]) {
