@@ -163,7 +163,8 @@ html, body {
     position: absolute;
     right: 0;
     width: max-content;
-    height: 2em;
+    max-height: 2em;
+    min-height: 1em;
     border-radius: 5px; 
     font-size: 26px;
     margin: 0.5em;
