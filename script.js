@@ -2517,7 +2517,7 @@ setTimeout(function(){
 
 
     if(localStorage.getItem('nostalgiaTokAllowOldVideos') == null){
-        localStorage.setItem('nostalgiaTokAllowOldVideos',false);
+        localStorage.setItem('nostalgiaTokAllowOldVideos',"false");
     }
     if(localStorage.getItem('nostalgiaTokOldVideos') == null){
         localStorage.setItem('nostalgiaTokOldVideos','');
@@ -2613,7 +2613,7 @@ setTimeout(function(){
 
                 }else{
                     var bool = localStorage.getItem('nostalgiaTokAllowOldVideos');
-                    if(bool == "false"){
+                    if(bool == "true"){
                       document.querySelector('#swDrag').innerText = words[navLang][82];
                       
                     }else{
@@ -5283,12 +5283,13 @@ if (currentPlace < allVideos.length-3) {
         }
                                             try{
                                             player.loadVideoById(avcp)
+                                            localStorage.setItem('nostalgiaTokOldVideos', localStorage.getItem('nostalgiaTokOldVideos') + "|SPLIT|"+allVideos[currentPlace]);
                                             }
                                             catch(e){}
                                             setTimeout(function(){ TOOO.style.marginLeft = "";},600)
                                             try{
                                              player.loadVideoById(avcp);
-                                              localStorage.setItem('nostalgiaTokOldVideos', localStorage.getItem('nostalgiaTokOldVideos') + "|SPLIT|"+allVideos[currentPlace]);
+                                              
                                             }
                                             catch(e){}
                                             },100);
@@ -6298,7 +6299,7 @@ try{
             if(innerBool){
                 var innerValls = localStorage.getItem('nostalgiaTokOldVideos').split("|SPLIT|");
                 var offset = 0;
-                if(!is1){
+                if(!isSharing){
             allVideos = [...allVideos.filter(n => !innerValls.includes(n))]
                 }
             }
@@ -6324,16 +6325,16 @@ var position = 0;                  // counts items in the final stream
 var result = [];
 
 for (var i = 0; i < allVideos.length; i++) {
-  // add the next video
+  
   result.push(allVideos[i]);
   position++;
 
-  // logical position with your +3 offset
+  
   var logicalPos = position + offset;
 
-  // time to insert an ad?
+  
   if (logicalPos % interval == 0) {
-    // pick a random ad (skip index 0)
+    
     var inn = Math.floor(Math.random() * (Ads.length - 1)) + 1;
     result.push('📺' + Ads[inn]);
     offset++; // ad also takes a slot
