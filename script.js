@@ -2613,7 +2613,7 @@ setTimeout(function(){
 
                 }else{
                     var bool = localStorage.getItem('nostalgiaTokAllowOldVideos');
-                    if(bool == "true"){
+                    if(bool == "false"){
                       document.querySelector('#swDrag').innerText = words[navLang][82];
                       
                     }else{
