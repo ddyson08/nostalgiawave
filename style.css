@@ -124,7 +124,7 @@ body, #allHold {
             display:none;
             z-index:30;
             background-color: rgba(0,0,0,0);
-            color: var(--second);
+            color: var(--text);
 }
 #welcomeScreen :is(p,h1,i){
        background-color: rgba(0,0,0,0);
