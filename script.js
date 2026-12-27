@@ -2347,6 +2347,8 @@ words['zgh'].push("ⴷⴻⴳ ⵓⵏⵏⴰⵔ ⵏ ⵓⵙⴻⵏⵜⴻⵍ, ⵜⵣ�
 words['kri'].push("dis vidio dem probabli sok huh 😕")
 words['kri'].push("insay di tɔpik fil, yu kin yuz wan '-' ɛn afta dat yu kin tayp wetin yu nɔ want fɔ si, ɛgz. '-ai'.")
 words['sw'].push("video hizi labda hazifai, sivyo? 😕");
+words["en"].push("quick tip!");
+words["en"].push("pausing locks scrolling, play the video if you want to scroll :)");
 for(var WORDX of Object.keys(words)){
     words[WORDX][25] = words[WORDX][25] + " + 🔎";
 }
@@ -7703,6 +7705,7 @@ function giveError3() {
 
       // 3. This function creates an <iframe> (and YouTube player)
       //    after the API code downloads.
+
       var ErrCount = 0;
       function onPlayerStateChange(event) {
       //  alert(1);
@@ -7713,6 +7716,10 @@ function giveError3() {
           player.playVideo();
         }
     if (event.data == YT.PlayerState.PAUSED) {
+        try{if(!localStorage.getItem("nst_pls")=="used"){
+            howToFullscreen(true, [138,139]);
+            localStorage.setItem("nst_pls","used");
+        }}catch{}
        document.querySelector("#touchOverlay").style.marginLeft="100vw";
         console.error(playPause)
         if(withinSpeedUp){
@@ -7721,6 +7728,7 @@ function giveError3() {
         }
     }
      if (event.data == YT.PlayerState.PLAYING) {
+        
         document.querySelector("#touchOverlay").style.marginLeft="0vw";
        if(!document.querySelector('#touchOverlay').checkVisibility() || document.querySelector(".uvula").checkVisibility()){
         player.pauseVideo();
