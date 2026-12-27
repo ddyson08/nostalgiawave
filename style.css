@@ -110,8 +110,26 @@ html, body {
 body, #allHold {
     touch-action: none;
 }
-
-
+#welcomeScreen{
+  position: absolute;
+            top: 4em;
+            left: 50%;
+            transform:  translateX(-50%);
+            max-width: 80vw;
+            background-color: lightgreen;
+            margin-top:100vh;
+            opacity:0;
+            transition:1s;
+            display:none;
+            z-index:30;
+            background-color: rgba(0,0,0,0);
+}
+#welcomeScreen :is(p,h1,i){
+       background-color: rgba(0,0,0,0);
+}
+#nameSkip{
+    text-decoration:underline;
+}
 html, body {
     overscroll-behavior: none; /* Prevents scroll chaining and rubber-banding */
 
@@ -119,7 +137,7 @@ html, body {
     overflow: hidden; /* Disables scrolling */
 }
 
-.scrollable {
+.scrollable, .hTFMessage {
     overflow-y: visible;
     overflow-x: visible;
     -webkit-overflow-scrolling: touch; /* Smooth scrolling for iOS */
@@ -410,6 +428,7 @@ body {
 
 #teButton {
     display: none;
+
 }
 
 #uMiniball {
@@ -421,6 +440,7 @@ body {
     height: 1em;
     background-color: var(--accent);
     transition: 0.5s;
+    border: 1px dashed var(--text);
 }
 
 #uLine {
@@ -431,6 +451,7 @@ body {
     left: calc(50% - 0.5em);
     background-color: var(--accent);
     transition: 0.5s;
+    border-radius: 5px;
 }
 
 #uNameplate {
@@ -749,8 +770,11 @@ button {
     border-radius: 5px;
     line-height: 1em;
     padding-left: 0.25em;
+    padding-top:0.25em;
+    padding-bottom: 0.25em;
     display: inline-block;
     max-width: max-content;
+    min-width: 3em;
     font-size: var(--lighterText);
 }
 
