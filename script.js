@@ -7716,10 +7716,10 @@ function giveError3() {
           player.playVideo();
         }
     if (event.data == YT.PlayerState.PAUSED) {
-        try{if(!localStorage.getItem("nst_pls")=="used"){
+        try{if(!localStorage.getItem("nst_pls")){
             howToFullscreen(true, [138,139]);
             localStorage.setItem("nst_pls","used");
-        }}catch{}
+        }}catch(e){console.error(e)}
        document.querySelector("#touchOverlay").style.marginLeft="100vw";
         console.error(playPause)
         if(withinSpeedUp){
