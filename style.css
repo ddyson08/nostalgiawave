@@ -115,8 +115,9 @@ body, #allHold {
             top: 4em;
             left: 50%;
             transform:  translateX(-50%);
-            max-width: 80vw;
-            background-color: lightgreen;
+            max-width: 90vw;
+            min-width: 60vw;
+          
             margin-top:100vh;
             opacity:0;
             transition:1s;
