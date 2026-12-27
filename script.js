@@ -4055,11 +4055,14 @@ function nameSkip(){
              v.style.borderBottom="0.0625em dashed var(--text)";
               v.style.transition="0.5s";
 
-            enterName();
-            document.querySelector('#welcomeScreen').style.transition = "0.2s";
+            
+            document.querySelector('#welcomeScreen').style.transition = "0.5s";
             document.querySelector('#welcomeScreen').style.opacity = 0;
+            setTimeout(function(){
+            enterName();
             setTimeout(function(){            document.querySelector('#welcomeScreen').remove();},500);
             clearInterval(nms);
+            },500);
         }
     },100);
 }
