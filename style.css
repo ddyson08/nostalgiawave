@@ -124,11 +124,14 @@ body, #allHold {
             display:none;
             z-index:30;
             background-color: rgba(0,0,0,0);
-            color: var(--text);
+            color: var(--second);
 }
+@media (prefers-color-scheme : dark) { #welcomeScreen{color: var(--text)} } 
+
+@media (prefers-color-scheme : light) { #welcomeScreen{color: var(--second)} } 
 #welcomeScreen :is(p,h1,i){
        background-color: rgba(0,0,0,0);
-      color: var(--second);
+      color: inherit;
 }
 #nameSkip{
     text-decoration:underline;
