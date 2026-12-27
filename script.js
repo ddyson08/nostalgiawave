@@ -5036,8 +5036,11 @@ document.querySelector('#videoFrame').style.transform = "scale(3.161)";
                                                                         initialTouchY = event.touches[0].clientY;
                                                                         setTimeout(function(){if(isTE == false){
                                                                     isPD = true;
+                                                                    
                                                                     withinSpeedUp = true;
                                                                             speedVar++;
+                                                                            
+                                                                    
                                                                              document.querySelector('#fullscreenButton').innerHTML = `<p id="riseup">`+words[navLang][83]+`</p>`;
                                                                             //document.querySelector('#fullscreenButton').style.backdropFilter = "blur(10px)";
                                                                             document.querySelector('#fullscreenButton').style.width = "calc(calc(100dvh - 10em) * (9/16))";
@@ -5075,7 +5078,9 @@ document.querySelector('#videoFrame').contentWindow.postMessage(message, '*');
                                                                         finalTouchX = event.changedTouches[0].clientX;
                                                                         finalTouchY = event.changedTouches[0].clientY;
                                                                     try{
+                                                                        setTimeout(function(){
                                                                      document.querySelector('#riseup').remove();
+                                                                    },1000);
                                                                         }catch(e){console.log(e)}
                                                                      document.querySelector('#fullscreenButton').setAttribute('style','');
                                                                       document.querySelector('#fullscreenButton').innerText = ({'no': '↘','yes': '↖'})[fullsc];
