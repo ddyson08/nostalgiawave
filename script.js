@@ -7677,7 +7677,7 @@ async function requestVideosInner(value) {
         if(result.trim().replace('NEXT_TOKEN: undefined','').trim() == ""){
              setTimeout(function(){
                 howToFullscreen(true,[75,76]);
-            },3000);
+            },5000);
             return "Error";  
         }
         return result;   
