@@ -124,9 +124,11 @@ body, #allHold {
             display:none;
             z-index:30;
             background-color: rgba(0,0,0,0);
+            color: var(--second);
 }
 #welcomeScreen :is(p,h1,i){
        background-color: rgba(0,0,0,0);
+      color: var(--second);
 }
 #nameSkip{
     text-decoration:underline;
