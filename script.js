@@ -6443,6 +6443,7 @@
  }
 
  function swipeUp() {
+     isTE = true;
      if (!document.querySelector(".hTFCover")) {
          try {
              var Qdate = parseInt(Date.now());
@@ -6914,6 +6915,7 @@
  };
 
  function swipeDown() {
+     isTE = true;
      if (!document.querySelector(".hTFCover")) {
          if (rateLimit) {
              setTimeout(function() {
