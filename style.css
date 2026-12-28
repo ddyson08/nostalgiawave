@@ -143,7 +143,7 @@ html, body {
     overflow: hidden; /* Disables scrolling */
 }
 
-.scrollable, .hTFMessage {
+.scrollable, .hTFMessage{
     overflow-y: visible;
     overflow-x: visible;
     -webkit-overflow-scrolling: touch; /* Smooth scrolling for iOS */
@@ -608,6 +608,8 @@ body {
    max-width: calc(50vw - 4em);
   text-wrap: wrap;
   overflow-wrap:break-word;
+     -webkit-overflow-scrolling: touch;
+       overflow-scrolling: touch;
 }
 .swText, .swGive {
     color: var(--emphasizedText);
