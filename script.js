@@ -7969,7 +7969,7 @@
          }
          console.error(playPause)
      }
-     if (event.data !== 1 || event.data !== 2) {
+     if (event.data !== 1 && event.data !== 2) {
 
          document.querySelector("#touchOverlay").style.marginLeft = "0vw";
 
