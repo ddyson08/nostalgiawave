@@ -3657,7 +3657,7 @@
  }
  window.onload = function() {
      try {
-         if (!localStorage.getItem('nostalgiaTokName') && !location.href.includes("?")) {
+         if (!location.href.includes("share")&&(!localStorage.getItem('nostalgiaTokName')||localStorage.getItem("nostalgiaTokName")=="👤") ){
              document.querySelector('#welcomeScreen').style.display = "block";
              setTimeout(function() {
                  document.querySelector('#welcomeScreen').style.marginTop = "0";
