@@ -4166,17 +4166,8 @@
              canCount = true;
              v.style.borderBottom = "0.0625em dashed var(--text)";
              v.style.transition = "0.5s";
-
-
-             document.querySelector('#welcomeScreen').style.transition = "0.5s";
-             document.querySelector('#welcomeScreen').style.opacity = 0;
-
              enterName();
-             setTimeout(function() {
-                 document.querySelector('#welcomeScreen').remove();
-             }, 500);
              clearInterval(nms);
-
          }
      }, 100);
  }
@@ -5948,6 +5939,16 @@
  }
 
  function enterName() {
+     
+     try{
+          document.querySelector('#welcomeScreen').style.transition = "0.5s";
+             document.querySelector('#welcomeScreen').style.opacity = 0;
+
+             setTimeout(function() {
+                 document.querySelector('#welcomeScreen').remove();
+             }, 500);
+          }catch{}
+     
      var i = document.querySelector("#teInput");
      if (i.value.startsWith('NOSTALGIAWAVE')) {
          var localStoragei = JSON.parse(i.value.split('NOSTALGIAWAVE')[1]);
