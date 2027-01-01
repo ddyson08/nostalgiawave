@@ -3657,7 +3657,7 @@
  }
  window.onload = function() {
      try {
-         if (!localStorage.getItem('nostalgiaTokName')) {
+         if (!localStorage.getItem('nostalgiaTokName') && !location.href.includes("?")) {
              document.querySelector('#welcomeScreen').style.display = "block";
              setTimeout(function() {
                  document.querySelector('#welcomeScreen').style.marginTop = "0";
